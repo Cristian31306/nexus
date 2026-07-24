@@ -1,0 +1,48 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-[#f4f7fb] text-slate-800 antialiased font-sans selection:bg-brand-blue selection:text-white;
+    }
+}
+
+@layer utilities {
+    .glass-panel {
+        @apply bg-white/80 backdrop-blur-lg shadow-glass border border-white/60 rounded-3xl transition-all duration-300;
+    }
+    .glass-panel:hover {
+        @apply shadow-glass-hover translate-y-[-2px];
+    }
+    .text-gradient {
+        @apply bg-clip-text text-transparent bg-gradient-to-r from-brand-blue to-brand-purple;
+    }
+    .bg-gradient-brand {
+        @apply bg-gradient-to-br from-brand-blue to-brand-purple text-white shadow-lg;
+    }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    @apply bg-slate-300 rounded-full;
+}
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-400;
+}
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
